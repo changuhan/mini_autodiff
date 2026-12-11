@@ -1,5 +1,5 @@
 from mini_autodiff import Value
-from tests.gradcheck import central_diff, assert_close
+from tests.gradcheck import assert_close, central_diff
 
 
 def test_gradcheck_single_var():

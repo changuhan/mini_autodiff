@@ -1,11 +1,13 @@
 from mini_autodiff import Value
-from tests.gradcheck import central_diff, assert_close
+from tests.gradcheck import assert_close, central_diff
+
 
 def test_log_backward_basic():
     a = Value(2.0)
     out = a.log()
     out.backward()
-    assert_close(a.grad, 1/2.0, tol=1e-12, msg="d/dx log(x)")
+    assert_close(a.grad, 1 / 2.0, tol=1e-12, msg="d/dx log(x)")
+
 
 def test_log_gradcheck():
     def f_float(x: float) -> float:

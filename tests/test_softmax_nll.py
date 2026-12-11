@@ -1,11 +1,13 @@
 from mini_autodiff import Value
-from mini_autodiff.losses import softmax, nll_loss
+from mini_autodiff.losses import nll_loss, softmax
+
 
 def test_softmax_sums_to_one():
     logits = [Value(1.0), Value(2.0), Value(3.0)]
     probs = softmax(logits)
     s = sum(p.data for p in probs)
     assert abs(s - 1.0) < 1e-10
+
 
 def test_nll_known_value():
     logits = [Value(0.0), Value(0.0)]

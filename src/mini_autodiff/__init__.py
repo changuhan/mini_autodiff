@@ -1,4 +1,4 @@
 from .engine import Value
-from .nn import Neuron, Layer, MLP
+from .nn import MLP, Layer, Neuron
 
-__all__ = ["Value", "Neuron", "Layer", "MLP"]
+__all__ = ["MLP", "Layer", "Neuron", "Value"]
