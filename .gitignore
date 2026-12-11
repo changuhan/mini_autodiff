@@ -6,15 +6,20 @@ __pycache__/
 dist/
 build/
 
-# pytest
+# Tools
 .pytest_cache/
+.ruff_cache/
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+
+# Downloaded datasets (e.g. MNIST)
+data/
+
+# Notebooks
+.ipynb_checkpoints/
 
 # macOS
 .DS_Store
-
-# notebooks
-.ipynb_checkpoints/
-
-# venv/conda (optional)
-.venv/
-.env/
