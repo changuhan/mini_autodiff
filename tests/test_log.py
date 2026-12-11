@@ -1,4 +1,4 @@
-from micrograd import Value
+from mini_autodiff import Value
 from tests.gradcheck import central_diff, assert_close
 
 def test_log_backward_basic():

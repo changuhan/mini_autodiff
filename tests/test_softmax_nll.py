@@ -1,5 +1,5 @@
-from micrograd import Value
-from micrograd.losses import softmax, nll_loss
+from mini_autodiff import Value
+from mini_autodiff.losses import softmax, nll_loss
 
 def test_softmax_sums_to_one():
     logits = [Value(1.0), Value(2.0), Value(3.0)]

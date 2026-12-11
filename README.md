@@ -1,4 +1,4 @@
-# tinygrad
+# mini_autodiff
 
 A minimal scalar reverse-mode autodiff engine (micrograd-style) built from scratch in Python.
 

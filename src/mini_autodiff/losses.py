@@ -1,4 +1,4 @@
-from micrograd import Value 
+from .engine import Value
 
 def softmax(logits):
     """

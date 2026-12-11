@@ -1,4 +1,4 @@
-from micrograd import Value
+from mini_autodiff import Value
 
 def test_add_backward():
     a = Value(2.0)
