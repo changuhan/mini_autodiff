@@ -1,32 +1,22 @@
-from .engine import Value
-
 def softmax(logits):
-    """
-    logits: list[Value] (scores, not probabilities)
-    returns: list[Value] probs, sum ~ 1
+    """Turn a list of logits (raw scores, as Values) into probabilities that sum to 1.
+
+    The largest logit is subtracted first. This does not change the result,
+    but it keeps exp() from overflowing when logits are large.
     """
     if not logits:
         raise ValueError("softmax() requires at least one logit")
-    
-    # TODO 1: compute a float "shift" for numerical stability
-    # HINT: use .data because we only want a constant shift
-    shift = float(max(l.data for l in logits))
-    
-    # TODO 2: compute exponentials of shifted logits
-    # exps[i] should be Value = exp(logits[i] - shift)
-    exps = [(logits[i] - shift).exp() for i in range(len(logits))]  # list[Value]
 
-    # TODO 3: compute the denominator = sum of exponentials (as a Value)
-    denom = sum(exps[1:], exps[0]) # 
-    # denom = sum(exps): Should be fine but code above avoids the 0 + Value()
+    # A plain float, so the shift is a constant and not part of the graph.
+    shift = float(max(z.data for z in logits))
+    exps = [(z - shift).exp() for z in logits]
 
-    # TODO 4: compute probabilities by dividing each exp by denom
-    probs = [e / denom for e in exps]  # list[Value]
+    # Start the sum from exps[0] instead of 0, so no extra Value(0) node is created.
+    denom = sum(exps[1:], exps[0])
 
-    return probs
+    return [e / denom for e in exps]
+
 
 def nll_loss(probs, target_index):
-    # TODO 1: pick the probability assigned to the correct class
-    p = probs[target_index]
-
-    return -(p.log())
+    """Negative log-likelihood of the probability assigned to the correct class."""
+    return -probs[target_index].log()
